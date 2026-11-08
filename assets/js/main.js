@@ -49,8 +49,8 @@
   /* Languages */
   const I18N = {
     ru: {
-      title: "Ex88.ru — обмен рублей на баты и донги",
-      description: "Посчитайте обмен рублей, долларов, тайских батов и вьетнамских донгов и продолжите в Telegram с менеджером.",
+      title: "Ex88.ru — обмен рублей на баты",
+      description: "Посчитайте обмен рублей, долларов, тайских батов и продолжите в Telegram с менеджером.",
       tickerLabel: "Ориентировочные курсы обмена",
       caption: "обмен валют",
       countryGroup: "Где получить деньги",
@@ -66,7 +66,7 @@
       fabLabel: "Связаться с\u00a0менеджером",
       fabLabelShort: "Менеджер",
       officesTitle: "Офисы обмена",
-      footerAbout: "Обмен рублей на\u00a0тайские баты и\u00a0вьетнамские донги с\u00a02016 года",
+      footerAbout: "Обмен рублей на\u00a0тайские баты с\u00a02016 года",
       footerNav: "Разделы",
       footerContact: "Связаться",
       footerApp: "Приложение",
@@ -135,7 +135,7 @@
       menuClose: "Закрыть меню",
       tickerPause: "Остановить бегущую строку",
       tickerResume: "Запустить бегущую строку",
-      heroTitle: "Меняйте рубли на\u00a0баты и\u00a0донги без похода в\u00a0банк",
+      heroTitle: "Меняйте рубли на\u00a0баты без похода в\u00a0банк",
       heroLead: "Посчитайте сумму здесь, а\u00a0менеджер в\u00a0Telegram подтвердит курс и\u00a0подскажет, как получить деньги.",
       ratesTitle: "Курс на сегодня",
       ratesNote: "Нажмите на курс, чтобы подставить его в\u00a0расчёт",
@@ -170,7 +170,7 @@
       receiveTitle: "Способы получения",
       receiveLead: "Менеджер подберёт самый удобный способ",
       receiveOffice: "Наличные в\u00a0офисе",
-      receiveOfficeText: "Приходите в\u00a0наш офис и\u00a0забираете баты или донги",
+      receiveOfficeText: "Приходите в\u00a0наш офис и\u00a0забираете баты",
       receiveDelivery: "Доставка",
       receiveDeliveryText: "Курьер привезёт наличные к\u00a0отелю или вилле",
       receiveOnlyTH: "Только в\u00a0Таиланде",
@@ -190,8 +190,8 @@
       reviewsPlay: "Запустить автопрокрутку отзывов",
     },
     en: {
-      title: "Ex88.ru — exchange rubles for baht and dong",
-      description: "Calculate an exchange of rubles, dollars, Thai baht and Vietnamese dong, then continue in Telegram with a manager.",
+      title: "Ex88.ru — exchange rubles for baht",
+      description: "Calculate an exchange of rubles, dollars, Thai baht, then continue in Telegram with a manager.",
       tickerLabel: "Approximate exchange rates",
       caption: "currency exchange",
       countryGroup: "Where to receive money",
@@ -207,7 +207,7 @@
       fabLabel: "Contact a manager",
       fabLabelShort: "Manager",
       officesTitle: "Exchange offices",
-      footerAbout: "Exchanging rubles for Thai baht and Vietnamese dong since 2016",
+      footerAbout: "Exchanging rubles for Thai baht since 2016",
       footerNav: "Sections",
       footerContact: "Contact us",
       footerApp: "App",
@@ -276,7 +276,7 @@
       menuClose: "Close menu",
       tickerPause: "Pause the ticker",
       tickerResume: "Resume the ticker",
-      heroTitle: "Exchange rubles for\u00a0baht and\u00a0dong, skip the\u00a0bank",
+      heroTitle: "Exchange rubles for\u00a0baht skip the\u00a0bank",
       heroLead: "Calculate the amount here, and\u00a0a\u00a0manager in Telegram will confirm the rate and explain how to receive your money.",
       ratesTitle: "Today\u2019s rates",
       ratesNote: "Click a rate to use it in the\u00a0calculation",
@@ -311,7 +311,7 @@
       receiveTitle: "Ways to receive",
       receiveLead: "A manager will pick the most convenient way for you",
       receiveOffice: "Cash at our office",
-      receiveOfficeText: "Come to our office and pick up baht or dong",
+      receiveOfficeText: "Come to our office and pick up baht",
       receiveDelivery: "Delivery",
       receiveDeliveryText: "A courier brings the cash to your hotel or villa",
       receiveOnlyTH: "Thailand only",
@@ -344,14 +344,6 @@
       },
     },
     {
-      name: { ru: "Дмитрий", en: "Dmitry" },
-      city: { ru: "Нячанг", en: "Nha Trang" },
-      text: {
-        ru: "Нужно было срочно получить донги. Написал в Telegram вечером, утром деньги уже были у меня. Менеджер на связи всё время.",
-        en: "I needed dong urgently. I messaged on Telegram in the evening and had the money by morning. The manager was in touch the whole time.",
-      },
-    },
-    {
       name: { ru: "Мария и Олег", en: "Maria and Oleg" },
       city: { ru: "Паттайя", en: "Pattaya" },
       text: {
@@ -373,14 +365,6 @@
       text: {
         ru: "Обращаюсь уже третий раз. Пишу сумму в Telegram, подтверждаю курс и получаю баты. Без очередей и походов в банк.",
         en: "This is my third time. I send the amount on Telegram, confirm the rate and get my baht. No queues and no trips to the bank.",
-      },
-    },
-    {
-      name: { ru: "Алексей", en: "Alexey" },
-      city: { ru: "Дананг", en: "Da Nang" },
-      text: {
-        ru: "Первый раз менял деньги во Вьетнаме, переживал. Менеджер объяснил всё по шагам, получил донги на месте.",
-        en: "It was my first exchange in Vietnam and I was nervous. The manager walked me through every step and I got my dong on the spot.",
       },
     },
     {
@@ -411,8 +395,8 @@
       name: { ru: "Андрей", en: "Andrey" },
       city: { ru: "Хошимин", en: "Ho Chi Minh City" },
       text: {
-        ru: "Нужны были донги для оплаты аренды. Менеджер быстро ответил и предложил удобный способ получения.",
-        en: "I needed dong to pay rent. The manager replied quickly and suggested a convenient way to receive it.",
+        ru: "Нужны были баты для оплаты аренды. Менеджер быстро ответил и предложил удобный способ получения.",
+        en: "I needed bat to pay rent. The manager replied quickly and suggested a convenient way to receive it.",
       },
     },
     {
@@ -461,14 +445,6 @@
       text: {
         ru: "Часто бываю в Таиланде по работе. Удобно, что всё решается в одном чате, без банков и очередей.",
         en: "I often visit Thailand for work. It is convenient that everything is sorted in one chat, with no banks or queues.",
-      },
-    },
-    {
-      name: { ru: "Анастасия", en: "Anastasia" },
-      city: { ru: "Дананг", en: "Da Nang" },
-      text: {
-        ru: "Получила донги перед поездкой в Хойан. Менеджер подсказал, где удобнее забрать, и всё получилось с первого раза.",
-        en: "I got dong before a trip to Hoi An. The manager suggested where it was easiest to collect and it worked the first time.",
       },
     },
     {
