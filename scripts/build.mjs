@@ -4,7 +4,7 @@
 // has indexed), English pre-rendered into the HTML, canonical/hreflang/Open Graph/JSON-LD,
 // inlined CSS, a hashed script, robots.txt, sitemap.xml and the host config.
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,6 +20,12 @@ const PAGES = [
   { src: "privacy.html", slug: "privacy", crumb: "footerPrivacy" },
   { src: "cookies.html", slug: "cookies", crumb: "footerCookies" },
 ];
+const TRANSLATED_SOURCES = new Set(PAGES.map((page) => page.src));
+// A screen placed at the repository root is a standalone Russian page (for example office.html).
+// It is published unchanged apart from root-relative assets, and nginx gives it a clean URL.
+const STANDALONE_PAGES = readdirSync(ROOT, { withFileTypes: true })
+  .filter((entry) => entry.isFile() && entry.name.endsWith(".html") && !TRANSLATED_SOURCES.has(entry.name))
+  .map((entry) => entry.name.slice(0, -".html".length));
 const pagePath = (page, lang) => "/" + lang + (page.slug ? "/" + page.slug : "");
 const pageFile = (page, lang) => (page.slug ? lang + "/" + page.slug : lang) + ".html";
 
@@ -239,12 +245,14 @@ for (const page of PAGES) {
   }
 }
 
-// The office board is deliberately a single Russian, no-index address: it is opened on a TV
-// or tablet in the branch and is not a search landing page.
-let officeHtml = read("office.html")
-  .replace(/(href|src)="assets\//g, '$1="/assets/')
-  .replace(/href="\/ru"/g, 'href="/ru"');
-writeFileSync(join(DIST, "office.html"), officeHtml);
+// Standalone screens are deliberately outside sitemap and SEO generation: they are opened in
+// a branch (for example, on a TV or tablet), not as search landing pages.
+for (const slug of STANDALONE_PAGES) {
+  const html = read(slug + ".html")
+    .replace(/(href|src)="assets\//g, '$1="/assets/')
+    .replace(/href="\/ru"/g, 'href="/ru"');
+  writeFileSync(join(DIST, slug + ".html"), html);
+}
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
@@ -275,7 +283,7 @@ const redirects = [
     ["/" + p.slug + ".html", "/ru/" + p.slug, 301],
   ]),
   ["/legal", "/ru/terms", 301],
-  ["/office", "/office.html", "200!"],
+  ...STANDALONE_PAGES.map((slug) => ["/" + slug, "/" + slug + ".html", "200!"]),
   ...urls.map(({ page, lang }) => [pagePath(page, lang), "/" + pageFile(page, lang), "200!"]),
 ];
 writeFileSync(join(DIST, "_redirects"), redirects.map((r) => r.join("  ")).join("\n") + "\n");
