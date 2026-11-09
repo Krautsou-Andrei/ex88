@@ -223,6 +223,10 @@ for (const dir of ["img", "fonts"]) {
     filter: (src) => !src.endsWith(".DS_Store"),
   });
 }
+cpSync(join(ROOT, "assets", "office.css"), join(DIST, "assets", "office.css"));
+cpSync(join(ROOT, "assets", "reset.css"), join(DIST, "assets", "reset.css"));
+cpSync(join(ROOT, "assets", "style.css"), join(DIST, "assets", "style.css"));
+cpSync(join(ROOT, "assets", "js", "office.js"), join(DIST, "assets", "js", "office.js"));
 writeFileSync(join(DIST, JS_URL), mainJs);
 
 const urls = [];
@@ -234,6 +238,13 @@ for (const page of PAGES) {
     urls.push({ page, lang });
   }
 }
+
+// The office board is deliberately a single Russian, no-index address: it is opened on a TV
+// or tablet in the branch and is not a search landing page.
+let officeHtml = read("office.html")
+  .replace(/(href|src)="assets\//g, '$1="/assets/')
+  .replace(/href="\/ru"/g, 'href="/ru"');
+writeFileSync(join(DIST, "office.html"), officeHtml);
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
@@ -264,6 +275,7 @@ const redirects = [
     ["/" + p.slug + ".html", "/ru/" + p.slug, 301],
   ]),
   ["/legal", "/ru/terms", 301],
+  ["/office", "/office.html", "200!"],
   ...urls.map(({ page, lang }) => [pagePath(page, lang), "/" + pageFile(page, lang), "200!"]),
 ];
 writeFileSync(join(DIST, "_redirects"), redirects.map((r) => r.join("  ")).join("\n") + "\n");

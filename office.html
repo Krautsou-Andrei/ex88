@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B3B2C">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ex88.ru — обмен валют</title>
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/reset.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/office.css">
+  <script src="assets/js/office.js" defer></script>
+</head>
+<body class="office-page">
+  <main class="office-screen">
+    <section class="office-invite" aria-label="Переход в Telegram-бот Ex88">
+      <a class="office-logo" href="/ru" aria-label="Ex88.ru">
+        <img class="office-logo__mark" src="assets/img/logo.svg" width="58" height="56" alt="">
+        <span class="office-logo__text">
+          <span class="office-logo__name">Ex88.ru</span>
+          <span class="office-logo__caption">обмен валют</span>
+        </span>
+      </a>
+
+      <div class="office-invite__content">
+        <p class="office-invite__eyebrow">Быстрый обмен в Telegram</p>
+        <a class="office-qr" id="office-qr-link" href="https://t.me/Ex88ru_bot" aria-label="Открыть Telegram-бот Ex88">
+          <img id="office-qr-image" src="assets/img/office-bot-qr.png" width="600" height="600" alt="QR-код для перехода в Telegram-бот Ex88">
+        </a>
+      </div>
+
+      <p class="office-invite__hint">Отсканируйте QR-код камерой телефона</p>
+    </section>
+
+    <section class="office-rates" aria-labelledby="office-rates-title">
+      <div class="office-rates__head">
+        <div>
+          <p class="office-rates__eyebrow">Ex88.ru</p>
+          <h2 id="office-rates-title">Курс на сегодня</h2>
+        </div>
+        <span class="office-rates__status" id="office-rates-status">Обновляем</span>
+      </div>
+      <ul class="office-rates__list" id="office-rates-list" aria-live="polite" aria-busy="true">
+        <li class="office-rates__loading"><span></span><span></span></li>
+        <li class="office-rates__loading"><span></span><span></span></li>
+        <li class="office-rates__loading"><span></span><span></span></li>
+        <li class="office-rates__loading"><span></span><span></span></li>
+        <li class="office-rates__loading"><span></span><span></span></li>
+      </ul>
+      <p class="office-rates__note" id="office-rates-note">Курс зависит от суммы и может меняться</p>
+    </section>
+  </main>
+</body>
+</html>
