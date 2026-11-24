@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SEO_PAGES } from "./seo-pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -42,6 +43,17 @@ const plain = (s) => s.replace(/ /g, " ");
 /* Assets: the script gets a content hash so it can be cached for a year */
 const jsHash = createHash("sha256").update(mainJs).digest("hex").slice(0, 10);
 const JS_URL = `/assets/js/main.${jsHash}.js`;
+const ANALYTICS = `  <!-- Google Analytics and Yandex Metrica -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7191DK6WRQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-7191DK6WRQ");
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=Date.now();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=113676291","ym");
+    ym(113676291,"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+    (function(){var host="";try{host=new URL(document.referrer).hostname.toLowerCase()}catch(e){}var source=host.includes("perplexity")?"perplexity":host.includes("chatgpt")||host.includes("openai")?"chatgpt":host.includes("gemini")?"gemini":host.includes("bing")?"bing":host.includes("google")?"google":"other";if(host){gtag("event","referral_source",{source:source});ym(113676291,"reachGoal","referral_"+source)}})();
+  </script>`;
 
 // CSS goes inline: one stylesheet for the whole site (~13 KB gzipped) costs less than a
 // render-blocking request on a phone connection
@@ -102,6 +114,7 @@ function rewriteUrls(html, lang) {
     .replace(/(href|src)="(?:\.\/|\/)(#[^"]*)?"/g, (m, attr, hash) => `${attr}="/${lang}${hash || ""}"`)
     .replace(/href="(terms|privacy|cookies)\.html(#[^"]*)?"/g, (m, slug, hash) => `href="/${lang}/${slug}${hash || ""}"`)
     .replace(/(href|src)="assets\//g, '$1="/assets/')
+    .replace(/href="\/ru\/([\w-]+)"\s+data-seo-path="[\w-]+"/g, `href="/${lang}/$1" data-seo-path="$1"`)
     .replace(/srcset="([^"]*)"/g, (m, set) => `srcset="${set.replace(/(^|,\s*)assets\//g, "$1/assets/")}"`)
     .replace(/<script src="\/assets\/js\/main\.js" defer><\/script>/, `<script src="${JS_URL}" defer></script>`);
 }
@@ -119,7 +132,6 @@ const ORGANIZATION = {
   url: SITE + "/",
   logo: SITE + "/assets/img/logo.svg",
   email: "hello@Ex88.ru",
-  foundingDate: "2016",
   address: {
     "@type": "PostalAddress",
     streetAddress: "362/5 Si Phraya Rd, Maha Phruttharam, Bang Rak",
@@ -127,6 +139,24 @@ const ORGANIZATION = {
     postalCode: "10500",
     addressCountry: "TH",
   },
+};
+
+const FINANCIAL_SERVICE = {
+  "@type": "FinancialService",
+  "@id": SITE + "/#bang-rak-office",
+  name: "EX88",
+  legalName: "SATANG DANG & CO COMPANY LIMITED",
+  alternateName: ["Ex88", "Ex88.ru"],
+  description: "Currency exchange service with a physical office in Bang Rak, Bangkok.",
+  parentOrganization: { "@id": SITE + "/#organization" },
+  url: SITE + "/ru/office",
+  email: "hello@Ex88.ru",
+  address: ORGANIZATION.address,
+  geo: { "@type": "GeoCoordinates", latitude: 13.7317149, longitude: 100.5236788 },
+  hasMap: "https://www.google.com/maps/search/?api=1&query=13.7317149,100.5236788",
+  areaServed: { "@type": "City", name: "Bangkok" },
+  currenciesAccepted: "RUB, USD, THB",
+  identifier: { "@type": "PropertyValue", name: "License number", value: "MC225670140" },
 };
 
 function structuredData(page, lang, html) {
@@ -139,6 +169,7 @@ function structuredData(page, lang, html) {
       "@context": "https://schema.org",
       "@graph": [
         ORGANIZATION,
+        FINANCIAL_SERVICE,
         { "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "Ex88.ru", inLanguage: ["ru", "en"], publisher: { "@id": SITE + "/#organization" } },
         {
           "@type": "FAQPage",
@@ -162,6 +193,70 @@ function structuredData(page, lang, html) {
       { "@type": "ListItem", position: 2, name: plain(t[page.crumb]), item: url },
     ],
   });
+}
+
+function seoPagePath(slug, lang) {
+  return `/${lang}/${slug}`;
+}
+
+function buildSeoPage(page, lang) {
+  const content = page[lang];
+  const url = SITE + seoPagePath(page.slug, lang);
+  const other = lang === "ru" ? "en" : "ru";
+  const localizedLinks = SEO_PAGES.map((otherPage) =>
+    `<li><a href="${seoPagePath(otherPage.slug, lang)}">${escText(otherPage[lang].heading)}</a></li>`
+  ).join("\n          ");
+  const sections = content.sections.map(([heading, text]) => {
+    const mapLink = page.slug === "office" && heading.toLowerCase().includes(lang === "ru" ? "карт" : "map")
+      ? ` <a href="https://www.google.com/maps/search/?api=1&amp;query=13.7317149,100.5236788" target="_blank" rel="noopener">Google Maps</a>`
+      : "";
+    return `<section class="seo-section"><h2>${escText(heading)}</h2><p>${escText(text)}${mapLink}</p></section>`;
+  }).join("\n      ");
+  const head = headTags({ slug: page.slug, ogType: "article" }, lang, content.title, content.description);
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@graph": [
+      FINANCIAL_SERVICE,
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "EX88", item: SITE + "/" + lang },
+          { "@type": "ListItem", position: 2, name: content.heading, item: url },
+        ],
+      },
+    ],
+  };
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B3B2C">
+  <title>${escText(content.title)}</title>
+  <meta name="description" content="${escAttr(content.description)}">
+${head}
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/reset.css">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/seo-pages.css">
+  ${jsonLd(breadcrumbs)}
+${ANALYTICS}
+</head>
+<body class="seo-page">
+  <header class="seo-header"><div class="seo-header__inner"><a class="seo-brand" href="/${lang}">EX88</a><a class="seo-lang" href="${seoPagePath(page.slug, other)}" lang="${other}">${other.toUpperCase()}</a></div></header>
+  <main class="seo-main">
+    <p class="seo-eyebrow">EX88 · Bangkok, Thailand</p>
+    <h1>${escText(content.heading)}</h1>
+    <p class="seo-intro">${escText(content.intro)}</p>
+      ${sections}
+    <section class="seo-links"><h2>${lang === "ru" ? "Полезные страницы" : "Useful pages"}</h2><ul>
+          ${localizedLinks}
+          <li><a href="/${lang}">${lang === "ru" ? "Главная" : "Home"}</a></li>
+        </ul></section>
+  </main>
+  <footer class="seo-footer"><div class="seo-footer__inner">SATANG DANG &amp; CO COMPANY LIMITED · 362/5 Si Phraya Rd, Bang Rak, Bangkok · <a href="mailto:hello@Ex88.ru">hello@Ex88.ru</a></div></footer>
+</body>
+</html>`;
 }
 
 function headTags(page, lang, title, description) {
@@ -193,6 +288,7 @@ function headTags(page, lang, title, description) {
 
 function buildPage(page, lang) {
   let html = read(page.src);
+  html = html.replace(/\s*<!-- Google tag \(gtag\.js\) -->[\s\S]*?<!-- \/Yandex\.Metrika counter -->/, "");
   html = html.replace(/<html lang="\w+"/, `<html lang="${lang}"`);
   if (lang !== "ru") html = translate(html, lang);
   html = keepDocLanguage(html, lang);
@@ -207,7 +303,7 @@ function buildPage(page, lang) {
     .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")
     .replace(/(<meta name="description"[^>]*>)/, `$1\n${headTags(page, lang, unescape(title), unescape(description))}`)
     .replace(/\s*<link rel="stylesheet" href="assets\/reset\.css">\s*<link rel="stylesheet" href="assets\/style\.css">/, `\n  <style>${CSS}</style>`)
-    .replace(/<\/head>/, `  ${structuredData(page, lang, html).replace(/\n/g, "\n  ")}\n</head>`);
+    .replace(/<\/head>/, `  ${structuredData(page, lang, html).replace(/\n/g, "\n  ")}\n${ANALYTICS}\n</head>`);
 
   // The English page needs only the Latin subsets
   if (lang === "en") html = html.replace(/\s*<link rel="preload" href="assets\/fonts\/\w+-cyrillic\.woff2"[^>]*>/g, "");
@@ -232,6 +328,7 @@ for (const dir of ["img", "fonts"]) {
 cpSync(join(ROOT, "assets", "office.css"), join(DIST, "assets", "office.css"));
 cpSync(join(ROOT, "assets", "reset.css"), join(DIST, "assets", "reset.css"));
 cpSync(join(ROOT, "assets", "style.css"), join(DIST, "assets", "style.css"));
+cpSync(join(ROOT, "assets", "seo-pages.css"), join(DIST, "assets", "seo-pages.css"));
 cpSync(join(ROOT, "assets", "js", "office.js"), join(DIST, "assets", "js", "office.js"));
 writeFileSync(join(DIST, JS_URL), mainJs);
 
@@ -242,6 +339,15 @@ for (const page of PAGES) {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, buildPage(page, lang));
     urls.push({ page, lang });
+  }
+}
+for (const page of SEO_PAGES) {
+  for (const lang of LANGS) {
+    const seoPage = { slug: page.slug, ogType: "article" };
+    const file = join(DIST, pageFile(seoPage, lang));
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, buildSeoPage(page, lang));
+    urls.push({ page: seoPage, lang });
   }
 }
 
@@ -279,6 +385,10 @@ const redirects = [
   ["/", "/ru", 301],
   ["/index.html", "/ru", 301],
   ...PAGES.filter((p) => p.slug).flatMap((p) => [
+    ["/" + p.slug, "/ru/" + p.slug, 301],
+    ["/" + p.slug + ".html", "/ru/" + p.slug, 301],
+  ]),
+  ...SEO_PAGES.flatMap((p) => [
     ["/" + p.slug, "/ru/" + p.slug, 301],
     ["/" + p.slug + ".html", "/ru/" + p.slug, 301],
   ]),

@@ -49,8 +49,8 @@
   /* Languages */
   const I18N = {
     ru: {
-      title: "Ex88.ru — обмен рублей на баты",
-      description: "Посчитайте обмен рублей, долларов, тайских батов и продолжите в Telegram с менеджером.",
+      title: "EX88 — обмен валюты в Бангкоке и Таиланде",
+      description: "EX88 — обмен валюты в Бангкоке. Обмен рублей, долларов и тайских батов. Офис в районе Bang Rak. Актуальные курсы и условия обмена.",
       tickerLabel: "Ориентировочные курсы обмена",
       caption: "обмен валют",
       countryGroup: "Где получить деньги",
@@ -61,6 +61,11 @@
       navExchange: "Обмен",
       navTransfers: "Переводы",
       navContacts: "Контакты",
+      seoBangkok: "Обмен в Бангкоке",
+      seoRubThb: "Рубли → баты",
+      seoUsdThb: "Доллары → баты",
+      seoOffice: "Адрес офиса",
+      seoLicense: "Юридическая информация",
       tgWrite: "Написать в Telegram",
       themeDark: "Тёмная тема",
       fabLabel: "Связаться с\u00a0менеджером",
@@ -132,7 +137,7 @@
       menuClose: "Закрыть меню",
       tickerPause: "Остановить бегущую строку",
       tickerResume: "Запустить бегущую строку",
-      heroTitle: "Меняйте рубли на\u00a0баты без похода в\u00a0банк",
+      heroTitle: "Обмен валюты в Бангкоке и Таиланде",
       heroLead: "Посчитайте сумму здесь, а\u00a0менеджер в\u00a0Telegram подтвердит курс и\u00a0подскажет, как получить деньги.",
       ratesTitle: "Курс на сегодня",
       ratesNote: "Нажмите на курс, чтобы подставить его в\u00a0расчёт",
@@ -186,8 +191,8 @@
       reviewsPlay: "Запустить автопрокрутку отзывов",
     },
     en: {
-      title: "Ex88.ru — exchange rubles for baht",
-      description: "Calculate an exchange of rubles, dollars, Thai baht, then continue in Telegram with a manager.",
+      title: "EX88 — Currency Exchange in Bangkok, Thailand",
+      description: "EX88 currency exchange in Bangkok, Thailand. Exchange Russian rubles, US dollars and Thai baht. Office in Bang Rak, Bangkok.",
       tickerLabel: "Approximate exchange rates",
       caption: "currency exchange",
       countryGroup: "Where to receive money",
@@ -198,6 +203,11 @@
       navExchange: "Exchange",
       navTransfers: "Transfers",
       navContacts: "Contacts",
+      seoBangkok: "Exchange in Bangkok",
+      seoRubThb: "Rubles → baht",
+      seoUsdThb: "Dollars → baht",
+      seoOffice: "Office address",
+      seoLicense: "Legal information",
       tgWrite: "Message us on Telegram",
       themeDark: "Dark theme",
       fabLabel: "Contact a manager",
@@ -272,7 +282,7 @@
       menuClose: "Close menu",
       tickerPause: "Pause the ticker",
       tickerResume: "Resume the ticker",
-      heroTitle: "Exchange rubles for\u00a0baht skip the\u00a0bank",
+      heroTitle: "Currency Exchange in Bangkok, Thailand",
       heroLead: "Calculate the amount here, and\u00a0a\u00a0manager in Telegram will confirm the rate and explain how to receive your money.",
       ratesTitle: "Today\u2019s rates",
       ratesNote: "Click a rate to use it in the\u00a0calculation",
@@ -619,6 +629,9 @@
     document.querySelectorAll("[data-i18n-content]").forEach((el) => {
       el.setAttribute("content", t(el.dataset.i18nContent));
     });
+    document.querySelectorAll("[data-seo-path]").forEach((el) => {
+      el.href = "/" + lang + "/" + el.dataset.seoPath;
+    });
     // Long documents carry both languages; only the active one is shown
     document.querySelectorAll("[data-lang-doc]").forEach((el) => {
       el.hidden = el.dataset.langDoc !== lang;
@@ -775,19 +788,6 @@
       copy: "362/5 Si Phraya Rd, Maha Phruttharam, Bang Rak, Bangkok 10500, Thailand",
       lat: 13.7317149,
       lng: 100.5236788,
-    },
-    {
-      id: "sukhumvit",
-      area: { ru: "Sukhumvit 13", en: "Sukhumvit 13" },
-      city: { ru: "Бангкок", en: "Bangkok" },
-      place: { ru: "Biz concierge office, 6\u00a0этаж", en: "Biz concierge office, floor 6" },
-      address: {
-        ru: "Soi Sukhumvit 13, Khlong Toei Nuea, Watthana, Бангкок 10110, Таиланд",
-        en: "Soi Sukhumvit 13, Khlong Toei Nuea, Watthana, Bangkok 10110, Thailand",
-      },
-      copy: "Floor 6, Soi Sukhumvit 13, Khlong Toei Nuea, Watthana, Bangkok 10110, Thailand",
-      lat: 13.740799594058409,
-      lng: 100.55746236932002,
     },
   ];
 

@@ -30,7 +30,7 @@ curl -s -o /dev/null -D - -H "Origin: https://ex88.ru" https://ex-88.pro/api/rat
 git clone https://github.com/Ceyhun1999/ex88.git
 cd ex88
 node scripts/build.mjs
-# dist/ ready: 8 pages, script /assets/js/main.<hash>.js, CSS inline …
+# dist/ ready: 18 pages, script /assets/js/main.<hash>.js, CSS inline …
 ```
 
 Адрес сайта для `canonical`, `hreflang`, `sitemap.xml` и Open Graph задан в `scripts/build.mjs` константой `SITE = "https://ex88.ru"`. Если домен другой, поменяй её перед сборкой.
@@ -40,7 +40,7 @@ node scripts/build.mjs
 ```
 dist/
 ├── ru.html, en.html          # главная   → /ru, /en
-├── ru/ en/                   # документы → /ru/terms, /ru/privacy, /ru/cookies (и /en/…)
+├── ru/ en/                   # документы и SEO-страницы → /ru/bangkok, /ru/rub-thb, /ru/usd-thb, /ru/office, /ru/license (и /en/…)
 ├── assets/                   # скрипт с хэшем, шрифты, картинки
 ├── robots.txt, sitemap.xml
 └── _redirects, _headers, serve.json   # для Netlify и локального просмотра, на nginx не нужны
@@ -62,7 +62,7 @@ rsync -av --delete dist/ user@server:/var/www/ex88/dist/
 
 - `http://` и `www` перенаправляются на `https://ex88.ru` одним переходом;
 - `/` → `/ru`, старые адреса (`/terms`, `/privacy`, `/legal`, `*.html`, адреса со слэшем на конце) перенаправляются кодом 301 на новые, поэтому ссылки из поиска не сломаются;
-- страницы отдаются без `.html`: `/ru`, `/en`, `/ru/terms`…;
+- страницы отдаются без `.html`: `/ru`, `/en`, `/ru/terms`, `/ru/bangkok`, `/ru/rub-thb`, `/ru/usd-thb`, `/ru/office`, `/ru/license` и английские версии;
 - любой отдельный HTML-экран из корня проекта собирается в `dist/` и получает чистый адрес автоматически: `office.html` доступен как `/office`; добавление следующего экрана не требует правки nginx или сборщика;
 - долгий кэш для `assets/js` и `assets/fonts` (у скрипта хэш в имени), 30 дней для картинок, `no-cache` для страниц;
 - заголовки безопасности и gzip.
