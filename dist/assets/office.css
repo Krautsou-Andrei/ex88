@@ -1,0 +1,347 @@
+/* The office screen uses the landing's existing palette, typography and rate-card language,
+   but has a fixed, presentation-friendly composition for a TV or landscape tablet. */
+.office-page {
+  min-width: 320px;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--green-900);
+  color: var(--on-dark);
+}
+
+.office-screen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(390px, 0.88fr);
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.office-screen::before,
+.office-screen::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(56vw, 860px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(201, 242, 223, 0.16);
+  border-radius: 48% 52% 41% 59% / 56% 42% 58% 44%;
+  pointer-events: none;
+}
+
+.office-screen::before {
+  top: -42%;
+  left: -11%;
+  box-shadow: 34px 20px 0 -1px rgba(201, 242, 223, 0.1), 68px 40px 0 -1px rgba(201, 242, 223, 0.07), 102px 60px 0 -1px rgba(201, 242, 223, 0.04);
+}
+
+.office-screen::after {
+  right: -20%;
+  bottom: -54%;
+  border-color: rgba(201, 242, 223, 0.12);
+  box-shadow: -30px -20px 0 -1px rgba(201, 242, 223, 0.09), -60px -40px 0 -1px rgba(201, 242, 223, 0.06);
+}
+
+.office-invite {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 0;
+  padding: clamp(28px, 4.5vw, 72px) clamp(28px, 7vw, 112px) clamp(24px, 3vw, 48px);
+  background: linear-gradient(135deg, #0a3c2d 0%, #0b4935 100%);
+}
+
+.office-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  color: var(--on-dark);
+}
+
+.office-logo__mark {
+  width: clamp(45px, 3.6vw, 58px);
+  height: auto;
+}
+
+.office-logo__text {
+  display: grid;
+  gap: 3px;
+  line-height: 1;
+}
+
+.office-logo__name {
+  font-family: var(--font-display);
+  font-size: clamp(23px, 2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.office-logo__caption {
+  color: var(--mint);
+  font-size: clamp(12px, 1vw, 17px);
+}
+
+.office-invite__content {
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  max-width: 580px;
+  margin: clamp(12px, 2vh, 32px) auto;
+  text-align: center;
+}
+
+.office-invite__eyebrow,
+.office-rates__eyebrow {
+  font-size: clamp(13px, 1.1vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.office-invite__eyebrow {
+  color: var(--mint);
+}
+
+.office-invite h1 {
+  max-width: 12ch;
+  margin-top: clamp(8px, 1.3vh, 18px);
+  font-family: var(--font-display);
+  font-size: clamp(27px, 3.2vw, 56px);
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.office-invite__lead {
+  max-width: 38ch;
+  margin-top: clamp(8px, 1.6vh, 20px);
+  color: var(--on-dark-muted);
+  font-size: clamp(14px, 1.2vw, 19px);
+  line-height: 1.45;
+}
+
+.office-qr {
+  display: grid;
+  place-items: center;
+  width: min(100%, clamp(360px, 44vh, 720px));
+  aspect-ratio: 1;
+  margin-top: clamp(14px, 2.6vh, 32px);
+  padding: clamp(10px, 1.2vw, 18px);
+  border-radius: clamp(18px, 2vw, 30px);
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+.office-qr img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.office-invite__hint {
+  justify-self: center;
+  color: var(--on-dark-muted);
+  font-size: clamp(13px, 1vw, 16px);
+}
+
+.office-rates {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(28px, 5vw, 80px) clamp(24px, 5vw, 80px);
+  background: #083a2a;
+}
+
+.office-rates__head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(14px, 2vw, 28px);
+}
+
+.office-rates__eyebrow {
+  color: var(--mint);
+}
+
+.office-rates h2 {
+  margin-top: 5px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.5vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.office-rates__status {
+  flex: none;
+  color: var(--on-dark-muted);
+  font-size: clamp(12px, 1vw, 15px);
+}
+
+.office-rates__list {
+  display: grid;
+  gap: clamp(6px, 1vh, 12px);
+}
+
+.office-rate,
+.office-rates__loading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: clamp(55px, 8vh, 88px);
+  padding: 12px clamp(12px, 1.4vw, 22px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: clamp(14px, 1.4vw, 22px);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.office-rate:first-child {
+  border-color: transparent;
+  background: rgba(201, 242, 223, 0.12);
+}
+
+.office-rate__pair {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(7px, 0.8vw, 13px);
+  min-width: 0;
+  font-size: clamp(16px, 1.5vw, 23px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.office-rate__flags {
+  flex: none;
+  font-size: clamp(22px, 2vw, 31px);
+  letter-spacing: -0.24em;
+}
+
+.office-rate__value {
+  color: var(--mint);
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.5vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.office-rate__value small {
+  color: var(--on-dark-muted);
+  font-family: var(--font-text);
+  font-size: 0.58em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.office-rates__note {
+  margin-top: auto;
+  padding-top: clamp(14px, 3vh, 28px);
+  color: var(--on-dark-muted);
+  font-size: clamp(12px, 1vw, 16px);
+}
+
+.office-rates__loading span {
+  display: block;
+  width: 40%;
+  height: 1em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.office-rates__loading span:last-child { width: 32%; }
+
+@media (max-width: 760px), (orientation: portrait) {
+  .office-page {
+    overflow: auto;
+    background: #062d21;
+  }
+
+  .office-screen {
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .office-screen::before {
+    width: 480px;
+    top: -245px;
+    left: -200px;
+  }
+
+  .office-screen::after { display: none; }
+
+  .office-invite {
+    min-height: 0;
+    padding: 20px 20px 22px;
+    border-radius: 0 0 30px 30px;
+  }
+
+  .office-logo { gap: 9px; }
+
+  .office-logo__mark { width: 40px; }
+
+  .office-logo__name { font-size: 21px; }
+
+  .office-logo__caption { font-size: 11px; }
+
+  .office-invite__content {
+    margin: 22px auto 18px;
+  }
+
+  .office-invite__eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .office-qr {
+    width: min(78vw, 320px);
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 24px;
+  }
+
+  .office-invite__hint {
+    font-size: 12px;
+  }
+
+  .office-rates {
+    min-height: 0;
+    margin-top: -2px;
+    padding: 30px 20px 34px;
+    background: #062d21;
+  }
+
+  .office-rates__head { margin-bottom: 18px; }
+
+  .office-rates h2 { font-size: 27px; }
+
+  .office-rates__eyebrow { font-size: 11px; }
+
+  .office-rates__status { font-size: 11px; }
+
+  .office-rates__list { gap: 8px; }
+
+  .office-rate,
+  .office-rates__loading {
+    min-height: 58px;
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+
+  .office-rate__pair { font-size: 15px; }
+
+  .office-rate__flags { font-size: 20px; }
+
+  .office-rate__value { font-size: 13px; }
+
+  .office-rates__note { margin-top: 18px; padding-top: 0; font-size: 11px; }
+}
+
+@media (max-height: 680px) and (orientation: landscape) {
+  .office-invite__content { margin-block: 8px; }
+  .office-qr { width: min(100%, 300px); margin-top: 12px; }
+  .office-rate, .office-rates__loading { min-height: 44px; }
+}
