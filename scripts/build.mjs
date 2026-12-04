@@ -331,8 +331,6 @@ cpSync(join(ROOT, "assets", "style.css"), join(DIST, "assets", "style.css"));
 cpSync(join(ROOT, "assets", "seo-pages.css"), join(DIST, "assets", "seo-pages.css"));
 cpSync(join(ROOT, "assets", "js", "office.js"), join(DIST, "assets", "js", "office.js"));
 cpSync(join(ROOT, "assets", "js", "rates-display.js"), join(DIST, "assets", "js", "rates-display.js"));
-cpSync(join(ROOT, "assets", "js", "tv.js"), join(DIST, "assets", "js", "tv.js"));
-cpSync(join(ROOT, "assets", "tv.css"), join(DIST, "assets", "tv.css"));
 writeFileSync(join(DIST, JS_URL), mainJs);
 
 const urls = [];
