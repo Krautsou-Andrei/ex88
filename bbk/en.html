@@ -35,7 +35,7 @@
 
 
 
-<meta content="noindex,nofollow,noarchive" name="robots"/><script defer="" src="/bkk/assets/js/test.js"></script><style>.bkk-notice{padding:10px;text-align:center;background:#eee;color:#222;font:14px system-ui}.bkk-cookie{position:fixed;bottom:12px;right:12px;z-index:9999;max-width:340px;padding:16px;background:#fff;color:#222;border:1px solid #aaa;border-radius:12px;font:14px system-ui;box-shadow:0 4px 20px #0003}.bkk-cookie button{margin:8px 5px;padding:8px;color:#222;background:#eee;border:1px solid #aaa;border-radius:5px}.bkk-cookie[hidden]{display:none}</style></head>
+<meta content="noindex,nofollow,noarchive" name="robots"/><script defer="" src="/bkk/assets/js/calculator.js"></script><script defer="" src="/bkk/assets/js/test.js"></script><style>.bkk-notice{padding:10px;text-align:center;background:#eee;color:#222;font:14px system-ui}.bkk-cookie{position:fixed;bottom:12px;right:12px;z-index:9999;max-width:340px;padding:16px;background:#fff;color:#222;border:1px solid #aaa;border-radius:12px;font:14px system-ui;box-shadow:0 4px 20px #0003}.bkk-cookie button{margin:8px 5px;padding:8px;color:#222;background:#eee;border:1px solid #aaa;border-radius:5px}.bkk-cookie[hidden]{display:none}</style></head>
 <body><div class="bkk-notice">Test version · transactions unavailable</div>
 <svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
 <symbol id="logo-mark" viewbox="0 0 648 618">
@@ -97,7 +97,29 @@
 <p class="hero__lead">Confirm rates, fees and currency availability before visiting.</p>
 <p>Authorized Money Changer · MC225670140</p></div>
 
-<div class="calculator" id="calculator"><h2 class="calculator__title">Exchange calculator</h2><p>Calculator pending developer integration.</p></div>
+<div aria-busy="true" class="calculator" id="calculator">
+<h2 class="calculator__title">Exchange calculator</h2>
+<div class="calculator__field">
+<label for="amount-from">You send</label>
+<div class="calculator__row">
+<input autocomplete="off" id="amount-from" inputmode="decimal" type="text"/>
+<button aria-expanded="false" aria-haspopup="listbox" class="currency-select" id="currency-from" type="button"><span class="visually-hidden">Currency you send</span><span aria-hidden="true" class="currency-select__flag"></span><span class="currency-select__code"></span><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button>
+<ul aria-label="Available currencies" class="currency-list" id="currency-list-from" role="listbox" hidden=""></ul>
+</div>
+</div>
+<div class="calculator__swap"><button aria-label="Swap currencies" class="swap-btn" id="swap-btn" type="button"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M8 4v16M8 4 4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg></button></div>
+<div class="calculator__field">
+<label for="amount-to">You receive</label>
+<div class="calculator__row calculator__row--result" id="result-row"><span aria-hidden="true" class="calculator__skeleton"></span><input id="amount-to" readonly="" tabindex="-1" type="text"/>
+<button aria-expanded="false" aria-haspopup="listbox" class="currency-select" id="currency-to" type="button"><span class="visually-hidden">Currency you receive</span><span aria-hidden="true" class="currency-select__flag"></span><span class="currency-select__code"></span><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button>
+<ul aria-label="Available currencies" class="currency-list" id="currency-list-to" role="listbox" hidden=""></ul>
+</div>
+</div>
+<fieldset class="receive-method" id="receive-method" hidden=""><legend class="receive-method__legend">How to receive</legend><div class="receive-method__options" id="receive-method-options"></div></fieldset>
+<p aria-live="polite" class="calculator__rate" id="rate-line"></p>
+<a class="btn btn--tg btn--block" href="https://t.me/Ex88ru_bot" id="submit-btn" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 41 35"><path clip-rule="evenodd" d="M36.5839 31.4775C37.2853 29.262 40.572 7.18551 40.9784 2.83533C41.1011 1.51782 40.6964.642327 39.9038.251511 38.9453-.222929 37.5258.01429 35.8791.625261 33.6205 1.46321 4.74607 14.0803 3.07781 14.8107 1.49579 15.5019 0 16.2562 0 17.3484 0 18.1162.442767 18.5482 1.66328 18.997 2.93354 19.4629 6.13241 20.4613 8.02122 20.9972 9.84038 21.5143 11.9116 21.0652 13.0724 20.3231 14.3029 19.5363 28.5028 9.75738 29.5228 8.90066 30.5411 8.04394 31.3536 9.14129 30.5211 9.99972 29.6886 10.8564 19.9411 20.5927 18.6559 21.9409 17.0955 23.5776 18.2032 25.274 19.2496 25.9532 20.445 26.728 29.0435 32.6636 30.3387 33.6159 31.6338 34.5682 32.9472 35 34.1495 35 35.3517 35 35.9851 33.3702 36.5839 31.4775Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Exchange in Telegram</span></a>
+<p class="calculator__hint">Get a final quote from our manager</p>
+</div>
 </div>
 </div>
 </section>
