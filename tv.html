@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061b13">
+  <meta name="robots" content="noindex, nofollow">
+  <title>EX88 — курсы валют</title>
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/reset.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/tv.css">
+  <script src="assets/js/rates-display.js" defer></script>
+  <script src="assets/js/tv.js" defer></script>
+</head>
+<body class="tv-page">
+  <main class="tv-screen" aria-labelledby="tv-title">
+    <header class="tv-header">
+      <div class="tv-brand"><img src="assets/img/logo.svg" width="60" height="58" alt=""><span>EX88</span></div>
+      <div class="tv-clock" id="tv-clock" aria-label="Текущее время"></div>
+    </header>
+    <section class="tv-heading">
+      <p class="tv-eyebrow">EX88 · Bangkok, Thailand</p>
+      <h1 id="tv-title">Курс обмена валют</h1>
+      <p class="tv-status" id="tv-status" role="status">Загружаем курсы…</p>
+    </section>
+    <section class="tv-rates" id="tv-rates" aria-label="Актуальные курсы" aria-live="polite" aria-busy="true">
+      <div class="tv-placeholder"></div><div class="tv-placeholder"></div><div class="tv-placeholder"></div>
+    </section>
+    <footer class="tv-footer">
+      <span id="tv-updated">Последнее обновление: —</span>
+      <span>Курс зависит от суммы и может измениться</span>
+    </footer>
+  </main>
+</body>
+</html>
