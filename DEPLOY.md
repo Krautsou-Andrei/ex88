@@ -33,6 +33,13 @@ node scripts/build.mjs
 # dist/ ready: 18 pages, script /assets/js/main.<hash>.js, CSS inline …
 ```
 
+Если обновились юридические документы в `temp/`, сначала перенесите их в шаблоны основного сайта, затем соберите:
+
+```bash
+node scripts/sync-temp-legal.mjs
+node scripts/build.mjs
+```
+
 Адрес сайта для `canonical`, `hreflang`, `sitemap.xml` и Open Graph задан в `scripts/build.mjs` константой `SITE = "https://ex88.ru"`. Если домен другой, поменяй её перед сборкой.
 
 Готовый сайт лежит в `dist/`:
@@ -47,6 +54,16 @@ dist/
 ```
 
 Исходники (`index.html`, `terms.html` и т. д. в корне репозитория) на сервер **не выкладывать**: отдаётся только `dist/`.
+
+## Тестовая версия `/bbk`
+
+Папка `bbk/` — отдельная тестовая сборка. Её содержимое не смешивается с `dist/` и не собирается основным скриптом. Скопируйте её на сервер целиком:
+
+```bash
+rsync -av bbk/ user@server:/var/www/ex88/bbk/
+```
+
+После установки конфига `deploy/nginx.conf` доступны `/bbk/`, `/bbk/ru`, `/bbk/en` и вложенные страницы/ресурсы. Для `/bbk` выставляется `X-Robots-Tag: noindex, nofollow, noarchive`; сама тестовая сборка также содержит запрет в `robots.txt`. Внутри `bbk/` ничего менять не нужно.
 
 ## 3. Залить на сервер
 
