@@ -14,7 +14,7 @@
 
   function formatRate(value) {
     const decimals = value >= 100 ? 2 : value >= 1 ? 2 : 4;
-    return value.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: decimals });
+    return value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: decimals });
   }
 
   function view(rate) {
@@ -31,6 +31,7 @@
       flags: from.flag + to.flag,
       pair: from.label + " → " + to.label,
       price: formatRate(price),
+      priceValue: price,
       pay: unitIsTo ? from.label : to.label,
       unit: unitIsTo ? to.label : from.label,
     };

@@ -5,7 +5,6 @@
   const qrLink = document.getElementById("office-qr-link");
   const qrImage = document.getElementById("office-qr-image");
   const ratesList = document.getElementById("office-rates-list");
-  const ratesStatus = document.getElementById("office-rates-status");
   const ratesNote = document.getElementById("office-rates-note");
 
   function validUrl(value) {
@@ -21,12 +20,38 @@
     qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&format=svg&data=" + encodeURIComponent(botUrl);
   }
 
+  // Selling USD for baht: the quoted rate is for 100-dollar bills; all other bills are 1 baht lower.
+  const SMALL_BILL_DISCOUNT_THB = 1;
+
+  function formatRate(value) {
+    return value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // Each flag is its own element so the gap between the two flags is real spacing, not letter-spacing
+  // (which would break the regional-indicator pair into letters).
+  function flagsHtml(flags) {
+    return (flags.match(/\p{RI}\p{RI}/gu) || [flags]).map((flag) => '<span>' + flag + '</span>').join("");
+  }
+
+  function rowHtml(rate, price, sub) {
+    return '<li class="office-rate"><span class="office-rate__pair"><span class="office-rate__flags" aria-hidden="true">' +
+      flagsHtml(rate.flags) + '</span><span class="office-rate__name">' + rate.pair.replace(" → ", " to ") +
+      (sub ? '<small class="office-rate__sub">' + sub + '</small>' : '') + '</span></span>' +
+      '<span class="office-rate__value">' + price + ' <small>' + rate.pay + ' per 1 ' + rate.unit + '</small></span></li>';
+  }
+
   function renderRates(rates) {
-    ratesList.innerHTML = rates.slice(0, 5).map((rate) =>
-      '<li class="office-rate"><span class="office-rate__pair"><span class="office-rate__flags" aria-hidden="true">' + rate.flags +
-      '</span>' + rate.pair.replace(" → ", " в ") + '</span><span class="office-rate__value">от ' + rate.price +
-      ' <small>' + rate.pay + ' за 1 ' + rate.unit + '</small></span></li>'
-    ).join("");
+    const rows = [];
+    rates.forEach((rate) => {
+      const isUsdToThb = rate.pair === "USD → THB" && rate.pay === "THB" && Number.isFinite(rate.priceValue);
+      if (!isUsdToThb) {
+        rows.push(rowHtml(rate, rate.price, ""));
+        return;
+      }
+      rows.push(rowHtml(rate, rate.price, "$100 bills"));
+      rows.push(rowHtml(rate, formatRate(rate.priceValue - SMALL_BILL_DISCOUNT_THB), "other bills"));
+    });
+    ratesList.innerHTML = rows.slice(0, 6).join("");
     ratesList.setAttribute("aria-busy", "false");
   }
 
@@ -48,21 +73,13 @@
   window.Ex88RatesDisplay.createDisplay({
     render: renderRates,
     renderError() {
-      ratesList.innerHTML = '<li class="office-rate">Курсы временно недоступны</li>';
+      ratesList.innerHTML = '<li class="office-rate">Rates are temporarily unavailable</li>';
       ratesList.setAttribute("aria-busy", "false");
     },
-    setStatus(state) {
-      ratesStatus.textContent = {
-        loading: "Загружаем курсы…",
-        refreshing: "Обновляем курсы…",
-        ready: "Курсы актуальны",
-        offline: "Нет связи · кэш",
-        error: "Курсы недоступны",
-      }[state] || "Курсы недоступны";
-    },
+    setStatus() {},
     setUpdated(value, cached) {
-      const label = cached ? "Последнее известное обновление: " : "Последнее обновление: ";
-      ratesNote.textContent = label + new Date(value).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" }) + " · Курс зависит от суммы и может меняться";
+      const label = cached ? "Last known update: " : "Last updated: ";
+      ratesNote.textContent = label + new Date(value).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) + " · The rate depends on the amount and may change";
     },
   });
 }());
