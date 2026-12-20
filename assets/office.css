@@ -518,6 +518,16 @@
   text-align: center;
 }
 
+/* Disclaimer first, the update time right under it, then the licence. */
+.office-page--tv .office-rates__note--disclaimer {
+  color: var(--on-dark);
+}
+
+.office-page--tv .office-rates__note--time {
+  padding-top: calc(var(--u) * 0.8);
+  font-size: calc(var(--u) * 1.9);
+}
+
 /* The licence closes the screen: a hairline, a muted label and the number set like the rates. */
 .office-rates__license {
   display: flex;
@@ -566,5 +576,6 @@
   .office-page--tv .office-rate__flags { font-size: 20px; }
   .office-page--tv .office-rate__value { font-size: 14px; }
   .office-page--tv .office-rates__note { font-size: 11px; }
+  .office-page--tv .office-rates__note--time { padding-top: 4px; font-size: 10px; }
   .office-page--tv .office-rates__license { font-size: 13px; }
 }

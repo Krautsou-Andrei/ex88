@@ -79,7 +79,9 @@
     setStatus() {},
     setUpdated(value, cached) {
       const label = cached ? "Last known update: " : "Last updated: ";
-      ratesNote.textContent = label + new Date(value).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) + " · The rate depends on the amount and may change";
+      // On /tv the disclaimer is its own line above the time (data-time-only), elsewhere both share one line.
+      const disclaimer = ratesNote.hasAttribute("data-time-only") ? "" : " · The rate depends on the amount and may change";
+      ratesNote.textContent = label + new Date(value).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) + disclaimer;
     },
   });
 }());
