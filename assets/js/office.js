@@ -27,10 +27,20 @@
     return value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  // Each flag is its own element so the gap between the two flags is real spacing, not letter-spacing
-  // (which would break the regional-indicator pair into letters).
+  // Flag emoji are missing on Windows and on many TV browsers (they show "RU" or an empty box), so the known
+  // flags are drawn as images; an unknown flag stays an emoji. Each flag is its own element so the gap
+  // between the two flags is real spacing.
+  const FLAG_IMAGES = { RU: "assets/img/flags/ru.svg", TH: "assets/img/flags/th.svg", US: "assets/img/flags/us.svg" };
+
+  function flagCode(flag) {
+    return Array.from(flag).map((ch) => String.fromCharCode(ch.codePointAt(0) - 0x1f1e6 + 65)).join("");
+  }
+
   function flagsHtml(flags) {
-    return (flags.match(/\p{RI}\p{RI}/gu) || [flags]).map((flag) => '<span>' + flag + '</span>').join("");
+    return (flags.match(/\p{RI}\p{RI}/gu) || [flags]).map((flag) => {
+      const src = FLAG_IMAGES[flagCode(flag)];
+      return src ? '<img class="office-rate__flag" src="' + src + '" width="36" height="24" alt="">' : '<span>' + flag + '</span>';
+    }).join("");
   }
 
   function rowHtml(rate, price, sub) {
