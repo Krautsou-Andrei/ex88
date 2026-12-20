@@ -520,6 +520,7 @@
 
 /* Disclaimer first, the update time right under it, then the licence. */
 .office-page--tv .office-rates__note--disclaimer {
+  padding-top: calc(var(--u) * 4.4);
   color: var(--on-dark);
 }
 
@@ -577,5 +578,6 @@
   .office-page--tv .office-rate__value { font-size: 14px; }
   .office-page--tv .office-rates__note { font-size: 11px; }
   .office-page--tv .office-rates__note--time { padding-top: 4px; font-size: 10px; }
+  .office-page--tv .office-rates__note--disclaimer { padding-top: 18px; }
   .office-page--tv .office-rates__license { font-size: 13px; }
 }
