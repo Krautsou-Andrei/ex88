@@ -614,3 +614,29 @@
 .office-rate__sub {
   line-height: 1.1;
 }
+
+/* ===== /tv on a TV turned on its side. The TV itself has no gyroscope and keeps reporting a landscape screen,
+   so the page turns itself: the vertical composition is laid out in a box as tall as the screen is wide and
+   rotated 90° counter-clockwise. In the browser the invitation ends up on the left and the rates on the right;
+   on the turned TV they read top to bottom. A screen that is already portrait (phone, rotated monitor) is not
+   turned. Inside the box width and height swap, so every viewport unit swaps too. */
+@media (orientation: landscape) {
+  .office-page--tv {
+    --u: min(1vh, 0.5vw);
+  }
+
+  .office-page--tv .office-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vh;
+    height: 100vw;
+    min-height: 0;
+    transform-origin: 0 0;
+    transform: translateY(100vh) rotate(-90deg);
+  }
+
+  .office-page--tv .office-qr {
+    width: min(calc(var(--u) * 40), 76vh);
+  }
+}
