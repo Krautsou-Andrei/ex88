@@ -394,3 +394,188 @@
   .office-qr { width: min(100%, 300px); margin-top: 12px; }
   .office-rate, .office-rates__loading { min-height: 44px; }
 }
+
+/* ===== /tv: vertical composition. The invitation (name, QR) sits on top, the rates below, the licence
+   closes the rates block. One screen, no scrolling; sizes follow --u so a portrait TV, a landscape TV and a
+   phone all keep the same proportions. Overrides the side-by-side layout above, including the portrait query. */
+.office-page--tv {
+  --u: min(1vw, 0.56vh);
+  overflow: hidden;
+  background: #083a2a;
+}
+
+.office-page--tv .office-screen {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.office-page--tv .office-screen::before {
+  width: max(70vw, 70vh);
+  top: -18%;
+  left: -24%;
+}
+
+.office-page--tv .office-screen::after {
+  display: block;
+  width: max(64vw, 60vh);
+  right: -30%;
+  bottom: -26%;
+}
+
+.office-page--tv .office-invite {
+  grid-template-rows: auto auto;
+  justify-items: center;
+  gap: calc(var(--u) * 2.4);
+  padding: calc(var(--u) * 4.4) calc(var(--u) * 5) calc(var(--u) * 4.4);
+  border-radius: 0 0 calc(var(--u) * 5) calc(var(--u) * 5);
+  box-shadow: 0 calc(var(--u) * 1.4) calc(var(--u) * 5) rgba(0, 0, 0, 0.22);
+}
+
+.office-page--tv .office-logo--name {
+  width: auto;
+  justify-content: center;
+}
+
+.office-page--tv .office-logo__name {
+  font-size: calc(var(--u) * 9.5);
+  line-height: 1;
+}
+
+.office-page--tv .office-invite__content {
+  max-width: none;
+  margin: 0;
+}
+
+.office-page--tv .office-invite__title {
+  max-width: 24ch;
+  font-size: calc(var(--u) * 4.6);
+}
+
+.office-page--tv .office-invite__title--scan {
+  margin-top: calc(var(--u) * 2.6);
+  color: var(--mint);
+}
+
+.office-page--tv .office-qr {
+  width: min(calc(var(--u) * 44), 76vw);
+  margin-top: calc(var(--u) * 2.6);
+  padding: calc(var(--u) * 1.8);
+  border-radius: calc(var(--u) * 3.2);
+}
+
+.office-page--tv .office-rates {
+  margin-top: 0;
+  padding: calc(var(--u) * 4.6) calc(var(--u) * 5) calc(var(--u) * 3.6);
+  background: transparent;
+}
+
+.office-page--tv .office-rates__head {
+  margin-bottom: calc(var(--u) * 2.6);
+}
+
+/* A landscape screen would stretch each rate row across the whole width: keep the rows readable. */
+.office-page--tv .office-rates > * {
+  width: min(100%, calc(var(--u) * 175));
+  margin-inline: auto;
+}
+
+.office-page--tv .office-rates h2 {
+  font-size: calc(var(--u) * 5.4);
+}
+
+.office-page--tv .office-rates__list {
+  gap: calc(var(--u) * 1.4);
+}
+
+.office-page--tv .office-rate,
+.office-page--tv .office-rates__loading {
+  min-height: calc(var(--u) * 8.6);
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 3);
+  border-radius: calc(var(--u) * 2.6);
+}
+
+.office-page--tv .office-rate__pair {
+  gap: calc(var(--u) * 1.6);
+  font-size: calc(var(--u) * 3.6);
+}
+
+.office-page--tv .office-rate__flags {
+  gap: calc(var(--u) * 1.2);
+  font-size: calc(var(--u) * 5);
+}
+
+.office-page--tv .office-rate__value {
+  font-size: calc(var(--u) * 3.9);
+}
+
+.office-page--tv .office-rates__note {
+  margin-top: 0;
+  padding-top: calc(var(--u) * 2.2);
+  font-size: calc(var(--u) * 2.2);
+  text-align: center;
+}
+
+/* Disclaimer first, the update time right under it, then the licence. */
+.office-page--tv .office-rates__note--disclaimer {
+  color: var(--on-dark);
+}
+
+.office-page--tv .office-rates__note--time {
+  padding-top: calc(var(--u) * 0.8);
+  font-size: calc(var(--u) * 1.9);
+}
+
+/* The licence closes the screen: a hairline, a muted label and the number set like the rates. */
+.office-rates__license {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2em 0.6em;
+  margin-top: calc(var(--u, 8px) * 2.2);
+  padding-top: calc(var(--u, 8px) * 2.2);
+  border-top: 1px solid rgba(201, 242, 223, 0.16);
+  font-size: calc(var(--u, 8px) * 2.8);
+}
+
+.office-rates__license-label {
+  color: var(--on-dark-muted);
+  font-size: 0.8em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.office-rates__license-number {
+  color: var(--on-dark);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Phones: the screen may scroll rather than squeeze the QR and the rate rows. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .office-page--tv {
+    --u: 3.4px;
+    overflow: auto;
+  }
+
+  .office-page--tv .office-screen {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .office-page--tv .office-logo__name { font-size: 40px; }
+  .office-page--tv .office-invite__title { font-size: 22px; }
+  .office-page--tv .office-qr { width: min(78vw, 320px); }
+  .office-page--tv .office-rate__pair { font-size: 15px; }
+  .office-page--tv .office-rate__flags { font-size: 20px; }
+  .office-page--tv .office-rate__value { font-size: 14px; }
+  .office-page--tv .office-rates__note { font-size: 11px; }
+  .office-page--tv .office-rates__note--time { padding-top: 4px; font-size: 10px; }
+  .office-page--tv .office-rates__license { font-size: 13px; }
+}
