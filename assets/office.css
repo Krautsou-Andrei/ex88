@@ -244,9 +244,20 @@
 .office-rate__flags {
   display: inline-flex;
   flex: none;
+  align-items: center;
   gap: clamp(8px, 0.9vw, 18px);
   font-size: clamp(26px, 2.6vw, 50px);
   line-height: 1;
+}
+
+/* Flags as images (3:2), the size follows the flags font size. */
+.office-rate__flag {
+  display: block;
+  width: 1.05em;
+  height: 0.7em;
+  border-radius: 0.12em;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  object-fit: cover;
 }
 
 .office-rate__value {
@@ -399,17 +410,27 @@
    closes the rates block. One screen, no scrolling; sizes follow --u so a portrait TV, a landscape TV and a
    phone all keep the same proportions. Overrides the side-by-side layout above, including the portrait query. */
 .office-page--tv {
-  --u: min(1vw, 0.56vh);
-  overflow: hidden;
+  --u: min(1vw, 0.5vh);
   background: #083a2a;
+}
+
+/* The screen is at least one viewport high and grows if a short screen cannot hold every rate row:
+   the rows are never squeezed into the lines below them (scroll instead of overlap). */
+.office-page--tv {
+  overflow: hidden;
 }
 
 .office-page--tv .office-screen {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  height: 100dvh;
-  min-height: 0;
+  grid-template-rows: auto 1fr;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
+}
+
+.office-page--tv .office-rates__list {
+  flex: 1 0 auto;
 }
 
 .office-page--tv .office-screen::before {
@@ -429,7 +450,7 @@
   grid-template-rows: auto auto;
   justify-items: center;
   gap: calc(var(--u) * 2.4);
-  padding: calc(var(--u) * 4.4) calc(var(--u) * 5) calc(var(--u) * 4.4);
+  padding: calc(var(--u) * 3.6) calc(var(--u) * 5);
   border-radius: 0 0 calc(var(--u) * 5) calc(var(--u) * 5);
   box-shadow: 0 calc(var(--u) * 1.4) calc(var(--u) * 5) rgba(0, 0, 0, 0.22);
 }
@@ -440,7 +461,7 @@
 }
 
 .office-page--tv .office-logo__name {
-  font-size: calc(var(--u) * 9.5);
+  font-size: calc(var(--u) * 7.6);
   line-height: 1;
 }
 
@@ -451,7 +472,7 @@
 
 .office-page--tv .office-invite__title {
   max-width: 24ch;
-  font-size: calc(var(--u) * 4.6);
+  font-size: calc(var(--u) * 3.7);
 }
 
 .office-page--tv .office-invite__title--scan {
@@ -460,7 +481,7 @@
 }
 
 .office-page--tv .office-qr {
-  width: min(calc(var(--u) * 44), 76vw);
+  width: min(calc(var(--u) * 40), 76vw);
   margin-top: calc(var(--u) * 2.6);
   padding: calc(var(--u) * 1.8);
   border-radius: calc(var(--u) * 3.2);
@@ -483,7 +504,7 @@
 }
 
 .office-page--tv .office-rates h2 {
-  font-size: calc(var(--u) * 5.4);
+  font-size: calc(var(--u) * 4.4);
 }
 
 .office-page--tv .office-rates__list {
@@ -557,6 +578,18 @@
   letter-spacing: 0.02em;
 }
 
+/* Wide screens (a landscape TV, a laptop): the rates go in two columns so the whole board fits on one screen. */
+@media (min-aspect-ratio: 5/4) {
+  .office-page--tv .office-rates > * {
+    width: min(100%, calc(var(--u) * 300));
+  }
+
+  .office-page--tv .office-rates__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(var(--u) * 2.4);
+  }
+}
+
 /* Phones: the screen may scroll rather than squeeze the QR and the rate rows. */
 @media (max-width: 760px) and (orientation: portrait) {
   .office-page--tv {
@@ -580,4 +613,15 @@
   .office-page--tv .office-rates__note--time { padding-top: 4px; font-size: 10px; }
   .office-page--tv .office-rates__note--disclaimer { padding-top: 18px; }
   .office-page--tv .office-rates__license { font-size: 13px; }
+}
+
+/* Rate name and its note (e.g. "$100 bills") sit tight together, centred on the row: no inherited line gaps. */
+.office-rate__name {
+  align-content: center;
+  gap: 4px;
+  line-height: 1.1;
+}
+
+.office-rate__sub {
+  line-height: 1.1;
 }
