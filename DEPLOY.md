@@ -12,15 +12,15 @@
 
 Калькулятор обращается к API из браузера:
 
-- `GET https://ex-88.pro/api/rates`
-- `POST https://ex-88.pro/api/exchange/calculate` (с заголовком `Content-Type: application/json`, поэтому браузер шлёт preflight `OPTIONS`)
+- `GET https://back.ex-88.pro/api/rates`
+- `POST https://back.ex-88.pro/api/exchange/calculate` (с заголовком `Content-Type: application/json`, поэтому браузер шлёт preflight `OPTIONS`)
 
 Для обоих нужно разрешить origin **`https://ex88.ru`** (и `https://www.ex88.ru`, если сайт будет открываться и так). Без этого калькулятор на сайте покажет «Курс временно недоступен».
 
 Проверка:
 
 ```bash
-curl -s -o /dev/null -D - -H "Origin: https://ex88.ru" https://ex-88.pro/api/rates | grep -i access-control-allow-origin
+curl -s -o /dev/null -D - -H "Origin: https://ex88.ru" https://back.ex-88.pro/api/rates | grep -i access-control-allow-origin
 # ожидается: Access-Control-Allow-Origin: https://ex88.ru
 ```
 

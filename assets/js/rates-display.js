@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const API = "https://ex-88.pro/api";
+  const API = "https://back.ex-88.pro/api";
   const REFRESH_MS = 30 * 60 * 1000;
   const RETRY_MS = 60 * 1000;
   const CACHE_KEY = "ex88-display-rates-v1";
