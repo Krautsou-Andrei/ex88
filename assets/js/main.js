@@ -4,7 +4,7 @@
   /* Contact links come from the API's public settings (GET /api/admin/public-config), so
      they are changed in the admin panel, not in the code. These are used until the
      answer arrives or if the API does not answer. */
-  const PUBLIC_CONFIG_URL = "https://ex-88.pro/api/admin/public-config";
+  const PUBLIC_CONFIG_URL = "https://back.ex-88.pro/api/admin/public-config";
   const links = {
     bot: "https://t.me/Ex88ru_bot",
     app: "https://t.me/Ex88ru_bot/EX88_app",
@@ -1019,12 +1019,12 @@
   // Hero banner, the FAQ chat card and the closing contact panel share the same waves
   document.querySelectorAll("[data-guilloche]").forEach(setupGuilloche);
 
-  /* Calculator. Rates come from the EX-88 API (GET /api/rates, https://ex-88.pro/docs);
+  /* Calculator. Rates come from the EX-88 API (GET /api/rates, https://back.ex-88.pro/docs);
      the API allows the site's domain via CORS. A rate depends on the amount (ranges) and
      on how the money is received: some ranges belong to one receive method. The rates
      list and the ticker show the general rate only. /api/exchange/calculate still needs
      a signed-in user, so the public calculator applies the ranges itself. */
-  const RATES_URL = "https://ex-88.pro/api/rates";
+  const RATES_URL = "https://back.ex-88.pro/api/rates";
   const RATES_REFRESH_MS = 10 * 60 * 1000;
   const RATES_RETRY_MS = 30 * 1000;
 
@@ -1387,7 +1387,7 @@
   /* POST /api/exchange/calculate: the same calculation as the bot (rounding included).
      Debounced while typing; an older answer never overwrites a newer one. If the server
      does not answer, the estimate from the rates stays. */
-  const CALC_URL = "https://ex-88.pro/api/exchange/calculate";
+  const CALC_URL = "https://back.ex-88.pro/api/exchange/calculate";
   let calcTimer = 0;
   let calcController = null;
 

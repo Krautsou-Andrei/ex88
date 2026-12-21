@@ -90,7 +90,7 @@ Mobile-first layout, checked at 375, 768, 1024 and 1440px.
 |---|---|
 | Markup and styles | HTML5, CSS3 (variables, `color-mix`, `:has`, container queries) |
 | Logic | Vanilla JavaScript, no dependencies |
-| Data | [EX-88 API](https://ex-88.pro/docs): `GET /api/rates`, `POST /api/exchange/calculate` |
+| Data | [EX-88 API](https://back.ex-88.pro/docs): `GET /api/rates`, `POST /api/exchange/calculate` |
 | Map | Google Maps embed |
 | Fonts | Unbounded (headings), Onest (text), stored in `assets/fonts` |
 | Hosting | Netlify |
