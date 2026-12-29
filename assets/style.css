@@ -406,13 +406,18 @@ body {
 }
 
 /* Green coin inside the arrows with a black 88, as on the original mark.
-   Arrows stay black in both themes. */
+   Arrows are black in the light theme and white in the dark one. */
 .logo__disc {
   fill: var(--logo-disc, var(--green-600));
 }
 
 .logo__arrows {
   fill: var(--logo-arrows, #000000);
+}
+
+/* Dark theme: the arrows around the coin are white, so they read on the night-green header and footer */
+:root[data-theme="dark"] .logo__mark {
+  --logo-arrows: #FFFFFF;
 }
 
 .logo__digits {
@@ -3025,27 +3030,7 @@ body {
   padding-inline: 4px;
 }
 
-/* "Online" status the way a messenger shows it */
-.contact__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--mint);
-}
-
-.contact__status::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3DDC84;
-  box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.2);
-}
-
 .contact__title {
-  margin-top: 12px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(26px, 7vw, 44px);
