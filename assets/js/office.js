@@ -70,7 +70,7 @@
   async function loadBotUrl() {
     setQr(DEFAULT_BOT_URL);
     try {
-      const response = await fetch("https://ex-88.pro/api/admin/public-config", { headers: { Accept: "application/json" } });
+      const response = await fetch("https://back.ex-88.pro/api/admin/public-config", { headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const config = await response.json();
       setQr(config.telegramBotUrl);

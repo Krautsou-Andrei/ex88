@@ -5,7 +5,7 @@
   if (!calculator) return;
 
   const lang = document.documentElement.lang === "en" ? "en" : "ru";
-  const ratesUrl = "https://ex-88.pro/api/rates";
+  const ratesUrl = "https://back.ex-88.pro/api/rates";
   const refreshMs = 30 * 60 * 1000;
   const retryMs = 30 * 1000;
   const botUrl = "https://t.me/Ex88ru_bot";
