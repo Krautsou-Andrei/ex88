@@ -1633,6 +1633,9 @@
     if (lang !== "en") raw = raw.replace(/\./g, ",");
     const parts = raw.split(decimalMark);
     if (parts.length > 2) raw = parts[0] + decimalMark + parts.slice(1).join("");
+    // no more than two digits after the decimal mark
+    const [whole, fraction] = raw.split(decimalMark);
+    if (fraction !== undefined && fraction.length > 2) raw = whole + decimalMark + fraction.slice(0, 2);
     if (raw !== input.value) input.value = raw;
     return raw === "" ? 0 : parseFloat(raw.replace(",", ".")) || 0;
   }
