@@ -1245,8 +1245,7 @@
       btn.dataset.from = from;
       btn.dataset.to = to;
       btn.innerHTML =
-        '<span class="rates__pair"><span class="rates__flags" aria-hidden="true">' +
-        cur(from).flag + cur(to).flag + "</span>" + cur(from).code + " " + t("pairTo") + " " + cur(to).code + "</span>" +
+        '<span class="rates__pair">' + cur(from).code + " " + t("pairTo") + " " + cur(to).code + "</span>" +
         '<span class="rates__value">' + t("ratesFrom") + "\u00a0" + formatRate(value) +
         "<small>" + (unitIsTo ? cur(from).code : cur(to).code) + " " + t("per") + " 1 " +
         (unitIsTo ? cur(to).code : cur(from).code) + "</small></span>";
