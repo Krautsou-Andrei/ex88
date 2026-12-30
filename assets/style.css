@@ -405,8 +405,8 @@ body {
   height: 42px;
 }
 
-/* Green coin inside the arrows with a black 88, as on the original mark.
-   Arrows are black in the light theme and white in the dark one. */
+/* Green coin inside the arrows, as on the original mark.
+   Arrows and the 88 are black in the light theme and white in the dark one. */
 .logo__disc {
   fill: var(--logo-disc, var(--green-600));
 }
@@ -415,9 +415,10 @@ body {
   fill: var(--logo-arrows, #000000);
 }
 
-/* Dark theme: the arrows around the coin are white, so they read on the night-green header and footer */
+/* Dark theme: the arrows and the 88 are white, so they read on the night-green header and footer */
 :root[data-theme="dark"] .logo__mark {
   --logo-arrows: #FFFFFF;
+  --logo-digits: #FFFFFF;
 }
 
 .logo__digits {
