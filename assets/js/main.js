@@ -1380,7 +1380,8 @@
 
   function recalc() {
     updateBotLink();
-    swapBtn.disabled = ratesStatus === "ready" && !findPair(state.to, state.from);
+    // CLAUDE CHANGE: without a reverse pair the button switches the typed field, so it is only off while loading
+    swapBtn.disabled = ratesStatus !== "ready";
 
     const loading = ratesStatus === "loading";
     resultRow.classList.toggle("is-loading", loading);
@@ -1620,7 +1621,10 @@
     }
   }
 
+  // CLAUDE CHANGE: the field the visitor typed in last; the swap button moves to the other one
+  let lastField = "from";
   amountFromInput.addEventListener("focus", () => {
+    lastField = "from";
     const plain = state.amountFrom ? String(state.amountFrom) : "";
     amountFromInput.value = lang === "en" ? plain : plain.replace(".", ",");
   });
@@ -1649,6 +1653,7 @@
 
   // CLAUDE CHANGE: the payout can be typed too: then the amount to pay is worked out from it
   amountToInput.addEventListener("focus", () => {
+    lastField = "to";
     const value = state.by === "to" ? state.wanted : lastResult;
     const factor = Math.pow(10, cur(state.to).decimals);
     const plain = value ? String(Math.round(value * factor) / factor) : "";
@@ -1690,8 +1695,16 @@
     }
   });
 
+  // CLAUDE CHANGE: no reverse pair (the exchange only goes one way): switch which amount is typed
+  function switchTypedField() {
+    const target = lastField === "to" ? amountFromInput : amountToInput;
+    target.focus();
+    target.select();
+  }
+
   swapBtn.addEventListener("click", () => {
-    if (ratesStatus !== "ready" || !findPair(state.to, state.from)) return;
+    if (ratesStatus !== "ready") return;
+    if (!findPair(state.to, state.from)) return switchTypedField();
     const q = quote(state.amountFrom, state.from, state.to, state.method);
     const factor = Math.pow(10, cur(state.to).decimals);
     const received = q.status === "ok" ? Math.round(q.value * factor) / factor : undefined;
