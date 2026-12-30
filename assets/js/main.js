@@ -1063,7 +1063,9 @@
   let ratesStatus = "loading"; // "loading" | "ready" | "error"
   // requested: the amount the visitor chose; amountFrom: what they pay, which can be
   // lowered when a receive method rounds the payout (ATMs give multiples of 100 THB)
-  const state = { from: "RUB", to: "THB", amountFrom: 50000, requested: 50000, method: null };
+  // by: which field the visitor typed in. "to" — they set how much to receive (wanted), and the
+  // amount to pay is worked out back from it, as the server does with amountCurrency = to
+  const state = { from: "RUB", to: "THB", amountFrom: 50000, requested: 50000, method: null, by: "from", wanted: 0 };
   let pendingPay = null;
   const receiveMethodBox = document.getElementById("receive-method");
   const receiveMethodOptions = document.getElementById("receive-method-options");
@@ -1110,6 +1112,34 @@
   }
 
   const pairMin = (pair, method) => Math.min(...rangesFor(pair, method).map((g) => g.min));
+
+  // Amount to pay for a wanted payout: the range is the one the resulting payment falls into,
+  // or the nearest one, like the server's findRangeByToAmount
+  function quoteBack(wanted, from, to, method) {
+    const pair = findPair(from, to);
+    if (!pair) return null;
+    const options = rangesFor(pair, method).map((range) => {
+      const pay = (wanted * range.fromRate) / range.toRate;
+      const distance = pay < range.min ? range.min - pay : range.max != null && pay > range.max ? pay - range.max : 0;
+      return { range, pay, distance };
+    });
+    options.sort((a, b) => a.distance - b.distance || a.range.min - b.range.min);
+    const best = options[0];
+    const status = best.pay < Math.min(...options.map((o) => o.range.min)) ? "below" : "ok";
+    return { value: best.pay, range: best.range, status, pair };
+  }
+
+  // The amount to pay, rounded up to what the currency shows, so the payout is not short
+  function payFor(value) {
+    const factor = Math.pow(10, cur(state.from).decimals);
+    return Math.ceil(value * factor - 1e-6) / factor;
+  }
+
+  function showPay(pay) {
+    state.amountFrom = state.requested = pay;
+    if (document.activeElement !== amountFromInput) amountFromInput.value = formatNumber(pay, cur(state.from).decimals);
+    updateBotLink();
+  }
 
   // Rate and result for an amount; status tells whether the amount fits the limits
   function quote(amount, from, to, method) {
@@ -1329,7 +1359,9 @@
     cancelAnimationFrame(rollFrame);
     rollNext = false;
     lastResult = 0;
-    amountToInput.value = text;
+    // the visitor is typing the payout: their number stays in the field
+    if (state.by === "to") amountFromInput.value = text;
+    else amountToInput.value = text;
     rateLine.classList.toggle("is-warning", Boolean(isWarning));
   }
 
@@ -1364,6 +1396,20 @@
       return;
     }
 
+    // CLAUDE CHANGE: the visitor typed how much to receive: work out what to pay
+    if (state.by === "to") {
+      const back = quoteBack(state.wanted, state.from, state.to, state.method);
+      if (!(state.wanted > 0)) clearResult("", false);
+      else if (back.status === "below") showMinimum(pairMin(back.pair, state.method));
+      else {
+        showPay(payFor(back.value));
+        showRates(state.from, state.to, back.range);
+      }
+      syncRatesList();
+      scheduleServerQuote();
+      return;
+    }
+
     // Instant estimate from the rates, then the server's own calculation replaces it
     const q = quote(state.requested, state.from, state.to, state.method);
     if (q.status === "below") showMinimum(pairMin(q.pair, state.method));
@@ -1391,11 +1437,11 @@
   function scheduleServerQuote() {
     clearTimeout(calcTimer);
     if (calcController) calcController.abort();
-    if (!(state.requested > 0)) return;
+    if (!(state.by === "to" ? state.wanted > 0 : state.requested > 0)) return;
     calcTimer = setTimeout(serverQuote, 300);
   }
 
-  function calcRequest(from, to, amount, method, signal) {
+  function calcRequest(from, to, amount, method, signal, amountCurrency) {
     return fetch(CALC_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -1403,7 +1449,7 @@
         fromCurrency: from,
         toCurrency: to,
         amount,
-        amountCurrency: from,
+        amountCurrency: amountCurrency || from,
         receiveMethodId: method || undefined,
       }),
       signal,
@@ -1411,6 +1457,7 @@
   }
 
   async function serverQuote() {
+    if (state.by === "to") return serverQuoteBack();
     const asked = { from: state.from, to: state.to, amount: state.requested, method: state.method };
     calcController = new AbortController();
     try {
@@ -1441,6 +1488,29 @@
     }
   }
 
+  /* CLAUDE CHANGE: by the payout: amountCurrency = to; the server answers with the sides swapped,
+     so its toAmount is what the visitor pays. */
+  async function serverQuoteBack() {
+    const asked = { from: state.from, to: state.to, wanted: state.wanted, method: state.method };
+    calcController = new AbortController();
+    try {
+      const res = await calcRequest(asked.from, asked.to, asked.wanted, asked.method, calcController.signal, asked.to);
+      const data = await res.json();
+      const stillCurrent = state.by === "to" && asked.from === state.from && asked.to === state.to &&
+        asked.wanted === state.wanted && asked.method === state.method;
+      if (!stillCurrent) return;
+      if (res.ok && typeof data.toAmount === "number" && data.toAmount > 0) {
+        rateLine.classList.remove("is-warning");
+        showPay(payFor(data.toAmount));
+        const fromRate = parseFloat(data.rateFromAmount);
+        const toRate = parseFloat(data.rateToAmount);
+        if (fromRate > 0 && toRate > 0) showRates(asked.from, asked.to, { fromRate, toRate });
+      }
+    } catch (e) {
+      // Aborted by a newer request, or the network failed: keep the estimate
+    }
+  }
+
   function renderAll() {
     renderCurrencyButton(currencyFromBtn, state.from);
     renderCurrencyButton(currencyToBtn, state.to);
@@ -1448,6 +1518,9 @@
     renderCurrencyList(currencyToList, ratesStatus === "ready" ? targets(state.from) : [state.to], state.to, selectTo);
     if (document.activeElement !== amountFromInput) {
       amountFromInput.value = formatNumber(state.amountFrom, cur(state.from).decimals);
+    }
+    if (state.by === "to" && document.activeElement !== amountToInput) {
+      amountToInput.value = formatNumber(state.wanted, cur(state.to).decimals);
     }
     renderReceiveMethods();
     recalc();
@@ -1501,6 +1574,8 @@
     }
     if (amount === undefined && from !== state.from) amount = defaultAmount(from, to);
     if (amount !== undefined) state.amountFrom = state.requested = amount;
+    // a new pair starts from the amount to pay again
+    state.by = "from";
     state.from = from;
     state.to = to;
     if (ratesStatus === "ready") syncMethod();
@@ -1550,18 +1625,43 @@
     amountFromInput.value = lang === "en" ? plain : plain.replace(".", ",");
   });
 
-  amountFromInput.addEventListener("input", () => {
-    // English: "," groups thousands, "." is the decimal mark. Russian: both are decimal marks.
+  // English: "," groups thousands, "." is the decimal mark. Russian: both are decimal marks.
+  function readAmount(input) {
     const decimalMark = lang === "en" ? "." : ",";
     const clean = lang === "en" ? /[^\d.]/g : /[^\d.,]/g;
-    let raw = amountFromInput.value.replace(clean, "");
+    let raw = input.value.replace(clean, "");
     if (lang !== "en") raw = raw.replace(/\./g, ",");
     const parts = raw.split(decimalMark);
     if (parts.length > 2) raw = parts[0] + decimalMark + parts.slice(1).join("");
-    if (raw !== amountFromInput.value) amountFromInput.value = raw;
-    state.amountFrom = state.requested = raw === "" ? 0 : parseFloat(raw.replace(",", ".")) || 0;
+    if (raw !== input.value) input.value = raw;
+    return raw === "" ? 0 : parseFloat(raw.replace(",", ".")) || 0;
+  }
+
+  amountFromInput.addEventListener("input", () => {
+    state.by = "from";
+    state.amountFrom = state.requested = readAmount(amountFromInput);
     pendingPay = null;
     recalc();
+  });
+
+  // CLAUDE CHANGE: the payout can be typed too: then the amount to pay is worked out from it
+  amountToInput.addEventListener("focus", () => {
+    const value = state.by === "to" ? state.wanted : lastResult;
+    const factor = Math.pow(10, cur(state.to).decimals);
+    const plain = value ? String(Math.round(value * factor) / factor) : "";
+    amountToInput.value = lang === "en" ? plain : plain.replace(".", ",");
+  });
+
+  amountToInput.addEventListener("input", () => {
+    state.by = "to";
+    state.wanted = readAmount(amountToInput);
+    pendingPay = null;
+    recalc();
+  });
+
+  amountToInput.addEventListener("blur", () => {
+    if (state.by === "to") amountToInput.value = state.wanted > 0 ? formatNumber(state.wanted, cur(state.to).decimals) : "";
+    else amountToInput.value = formatNumber(lastResult, cur(state.to).decimals);
   });
 
   amountFromInput.addEventListener("blur", () => {
